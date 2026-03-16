@@ -1,0 +1,270 @@
+import React from 'react';
+import { 
+  BarChart, 
+  TrendingUp, 
+  Users, 
+  MessageCircle, 
+  DollarSign, 
+  CheckCircle2, 
+  Lightbulb, 
+  Camera, 
+  Award,
+  ArrowUpRight,
+  Leaf,
+  Star
+} from 'lucide-react';
+
+/**
+ * App: Dashboard de Rendimiento para Parque Yvaga Guazu
+ */
+const App = () => {
+  // Datos generales de la campaña extraídos de los reportes
+  const generalData = {
+    clientName: "Parque Yvaga Guazu",
+    campaignName: "Mensajes Ivaga Guazu",
+    period: "09/03/2026 - 15/03/2026",
+    results: 53,
+    reach: 4586,
+    impressions: 6454,
+    spend: 43.24,
+    cpr: 0.82,
+    newContacts: 39,
+    totalContacts: 54
+  };
+
+  // Listado de anuncios ordenados por volumen de mensajes
+  const adData = [
+    { name: "Testimonio de Running", msgs: 18, cpr: 0.92, spend: 16.62, new: 15, efficiency: 98, category: "Testimonio" },
+    { name: "Testimonio Niña", msgs: 17, cpr: 0.80, spend: 13.59, new: 8, efficiency: 95, category: "Testimonio" },
+    { name: "Oreja de mono", msgs: 5, cpr: 0.52, spend: 2.6, new: 5, efficiency: 85, category: "Curiosidad" },
+    { name: "Abejas señorita", msgs: 3, cpr: 0.76, spend: 2.28, new: 3, efficiency: 70, category: "Curiosidad" },
+    { name: "Video promocional", msgs: 3, cpr: 0.47, spend: 1.4, new: 3, efficiency: 75, category: "Promocional" },
+    { name: "Tours + almuerzo", msgs: 2, cpr: 0.46, spend: 0.92, new: 2, efficiency: 65, category: "Venta Directa" },
+    { name: "Tucanes volando", msgs: 2, cpr: 1.52, spend: 3.04, new: 2, efficiency: 40, category: "Naturaleza" },
+    { name: "Animales comiendo", msgs: 2, cpr: 0.04, spend: 0.07, new: 0, efficiency: 60, category: "Naturaleza" },
+    { name: "Tucan comiendo", msgs: 1, cpr: 0.17, spend: 0.17, new: 1, efficiency: 50, category: "Naturaleza" },
+  ].sort((a, b) => b.msgs - a.msgs);
+
+  const StatCard = ({ icon: Icon, title, value, subtext, color }) => (
+    <div className="bg-[#132a22] p-6 rounded-2xl shadow-xl border border-emerald-900/50 flex flex-col justify-between transition-all hover:border-emerald-500/50 hover:bg-[#163128]">
+      <div className="flex justify-between items-start mb-4">
+        <div className={`p-2 rounded-lg ${color}`}>
+          <Icon size={20} className="text-white" />
+        </div>
+        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/50 px-2 py-1 rounded border border-emerald-800 uppercase tracking-widest">Semanal</span>
+      </div>
+      <div>
+        <h3 className="text-emerald-500/70 text-xs font-bold uppercase tracking-wider">{title}</h3>
+        <p className="text-3xl font-black text-white mt-1">{value}</p>
+        <p className="text-[11px] text-emerald-400/60 mt-2 flex items-center">
+          <ArrowUpRight size={12} className="mr-1 text-emerald-400" />
+          {subtext}
+        </p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#0a1a15] text-emerald-50 p-4 md:p-8 font-sans selection:bg-emerald-500 selection:text-white">
+      {/* Cabecera */}
+      <div className="max-w-6xl mx-auto mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-emerald-900/30 pb-8">
+        <div>
+          <div className="flex items-center gap-2 mb-2 text-emerald-400">
+            <Leaf size={18} />
+            <span className="text-xs font-bold uppercase tracking-[0.3em]">{generalData.clientName}</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-black text-white leading-none">Reporte de Rendimiento</h1>
+          <p className="text-emerald-500/60 mt-3 text-sm font-medium">
+            Campaña: <span className="text-emerald-200">{generalData.campaignName}</span> • {generalData.period}
+          </p>
+        </div>
+        <div className="flex items-center gap-4 bg-emerald-950/40 p-4 rounded-2xl border border-emerald-900/50 backdrop-blur-sm">
+          <div className="text-right">
+            <p className="text-xs text-emerald-500 font-bold uppercase tracking-wider">Elaborado por</p>
+            <p className="text-sm font-black text-white">Lic. Victor Sellis</p>
+            <p className="text-[10px] text-emerald-400 font-medium">Consultora ABC Training</p>
+          </div>
+          <div className="h-12 w-12 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-xl flex items-center justify-center text-white font-black shadow-lg shadow-emerald-900/20 text-xl">
+            VS
+          </div>
+        </div>
+      </div>
+
+      {/* KPIs Principales */}
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <StatCard 
+          icon={MessageCircle} 
+          title="Conversaciones" 
+          value={generalData.results} 
+          subtext="Resultados totales"
+          color="bg-emerald-600"
+        />
+        <StatCard 
+          icon={DollarSign} 
+          title="Costo por Mensaje" 
+          value={`${generalData.cpr} BOB`} 
+          subtext="Inversión eficiente"
+          color="bg-teal-600"
+        />
+        <StatCard 
+          icon={Users} 
+          title="Nuevos Contactos" 
+          value={generalData.newContacts} 
+          subtext={`${Math.round((generalData.newContacts / generalData.totalContacts) * 100)}% de efectividad`}
+          color="bg-lime-600"
+        />
+        <StatCard 
+          icon={TrendingUp} 
+          title="Inversión" 
+          value={`${generalData.spend} BOB`} 
+          subtext="Presupuesto ejecutado"
+          color="bg-cyan-600"
+        />
+      </div>
+
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Tabla de Resultados */}
+        <div className="lg:col-span-2 space-y-8">
+          <div className="bg-[#132a22] rounded-3xl shadow-2xl border border-emerald-900/50 overflow-hidden">
+            <div className="p-8 border-b border-emerald-900/30 flex items-center justify-between bg-emerald-950/20">
+              <h2 className="text-xl font-black text-white flex items-center gap-3">
+                <BarChart size={24} className="text-emerald-400" />
+                Análisis de Anuncios
+              </h2>
+              <span className="text-[10px] text-emerald-500 font-bold uppercase bg-emerald-900/30 px-3 py-1 rounded-full tracking-wider">Top por Volumen</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-emerald-950/40 text-emerald-400 text-[10px] uppercase tracking-[0.2em]">
+                    <th className="px-8 py-5 font-bold">Contenido</th>
+                    <th className="px-6 py-5 font-bold text-center text-white">Mensajes</th>
+                    <th className="px-6 py-5 font-bold text-center">Costo</th>
+                    <th className="px-6 py-5 font-bold text-center">Nuevos</th>
+                    <th className="px-8 py-5 font-bold">Categoría</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-emerald-900/20">
+                  {adData.map((ad, idx) => (
+                    <tr key={idx} className="hover:bg-emerald-900/10 transition-colors group">
+                      <td className="px-8 py-5">
+                        <p className="font-bold text-emerald-50 text-sm group-hover:text-emerald-300 transition-colors">{ad.name}</p>
+                      </td>
+                      <td className="px-6 py-5 text-center font-black text-emerald-400 text-lg">{ad.msgs}</td>
+                      <td className="px-6 py-5 text-center text-emerald-500/80 text-sm font-medium">{ad.cpr} BOB</td>
+                      <td className="px-6 py-5 text-center text-emerald-500/80 text-sm">{ad.new}</td>
+                      <td className="px-8 py-5">
+                        <span className={`text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-tighter ${ad.category === 'Testimonio' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}`}>
+                          {ad.category}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Impacto Ganador */}
+          <div className="bg-gradient-to-br from-[#1a3d32] to-[#0a1a15] p-8 rounded-3xl shadow-xl border border-emerald-500/20 relative overflow-hidden group">
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-4">
+                <Star className="text-amber-400 fill-amber-400" size={24} />
+                <h3 className="font-black text-white text-xl">Categoría Ganadora: Testimonios</h3>
+              </div>
+              <p className="text-emerald-100 text-sm leading-relaxed max-w-2xl">
+                Los anuncios basados en <strong>testimonios reales</strong> generaron el <strong>66% del total de conversaciones</strong> esta semana. Es el pilar de contenido con mayor confianza y conversión para Parque Yvaga Guazu.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-6">
+                <div className="bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 text-center">
+                  <p className="text-xs text-emerald-500 font-bold uppercase">Mensajes</p>
+                  <p className="text-2xl font-black text-white">35</p>
+                </div>
+                <div className="bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 text-center">
+                  <p className="text-xs text-emerald-500 font-bold uppercase">Eficiencia</p>
+                  <p className="text-2xl font-black text-white">Alta</p>
+                </div>
+                <div className="bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 text-center hidden sm:block">
+                  <p className="text-xs text-emerald-500 font-bold uppercase">Nuevos</p>
+                  <p className="text-2xl font-black text-white">23</p>
+                </div>
+              </div>
+            </div>
+            <Award size={120} className="absolute -bottom-4 -right-4 text-emerald-500/5 rotate-12" />
+          </div>
+        </div>
+
+        {/* Estrategia y Sugerencias */}
+        <div className="space-y-8">
+          <div className="bg-gradient-to-b from-emerald-700 to-emerald-900 p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden shadow-emerald-950/50">
+            <h2 className="text-xl font-black mb-6 flex items-center gap-3">
+              <Lightbulb size={24} className="text-emerald-200" />
+              Estrategia Ganadora
+            </h2>
+            <div className="space-y-6 text-sm">
+              <div className="flex gap-4">
+                <div className="bg-emerald-500/30 p-2 rounded-lg h-fit shrink-0">
+                  <Star size={18} className="text-white" />
+                </div>
+                <div>
+                  <p className="font-bold text-white mb-1">Masificar Testimonios</p>
+                  <p className="text-emerald-100 leading-tight">Es el contenido con mejor ROI. Se recomienda generar una biblioteca de al menos 5 testimonios nuevos cada mes.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <div className="bg-emerald-500/30 p-2 rounded-lg h-fit shrink-0">
+                  <Camera size={18} className="text-white" />
+                </div>
+                <div>
+                  <p className="font-bold text-white mb-1">Recomendación Técnica</p>
+                  <p className="text-emerald-100 leading-tight">Para los nuevos testimonios, se sugiere un <strong>formato tipo selfie</strong> (natural, sin trípode) para potenciar la sensación de realismo.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <CheckCircle2 size={20} className="shrink-0 text-emerald-300" />
+                <p className="text-emerald-100 leading-tight font-medium">Continuar con cápsulas de curiosidades naturales para atraer tráfico económico.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#132a22] p-8 rounded-[2rem] shadow-xl border border-emerald-900/50">
+            <h2 className="text-xl font-black text-white mb-6 flex items-center gap-3">
+              <Camera size={24} className="text-pink-500" />
+              Plan de Video
+            </h2>
+            <ul className="space-y-4">
+              {[
+                { label: "Testimonio Familiar", desc: "Padres hablando de la seguridad del parque" },
+                { label: "Testimonio Turista", desc: "Visitantes de otras ciudades/países" },
+                { label: "Curiosidad Animal", desc: "Nuevas especies identificadas" },
+                { label: "Reacción Gastronómica", desc: "Clientes probando el almuerzo del tour" }
+              ].map((item, i) => (
+                <li key={i} className="group border-l-2 border-emerald-900/50 pl-5 py-1 hover:border-emerald-400 transition-colors">
+                  <p className="text-sm font-black text-white group-hover:text-emerald-400 transition-colors">{item.label}</p>
+                  <p className="text-xs text-emerald-500 font-medium">{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Firma */}
+      <div className="max-w-6xl mx-auto mt-16 pb-12 flex flex-col items-center border-t border-emerald-900/20 pt-10">
+        <div className="text-center">
+          <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-[0.2em] mb-6">
+            Métricas validadas mediante Meta Ads Manager
+          </p>
+          <div className="flex flex-col items-center">
+            <div className="h-px w-20 bg-emerald-800 mb-6"></div>
+            <p className="text-white font-black text-xl tracking-tighter">Lic. Victor Sellis</p>
+            <p className="text-emerald-400 font-black text-[10px] uppercase tracking-[0.4em] mt-2">ABC TRAINING CONSULTORA</p>
+            <p className="text-emerald-900 font-bold text-[9px] mt-4 italic">© 2026 Parque Yvaga Guazu • Reporte Semanal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
