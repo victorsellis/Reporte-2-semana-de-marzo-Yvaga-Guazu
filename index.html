@@ -10,6 +10,10 @@
         body { font-family: 'Inter', sans-serif; background-color: #0a1a15; color: #ecfdf5; }
         .glass { background: rgba(19, 42, 34, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(16, 185, 129, 0.2); }
         .stat-card:hover { border-color: rgba(16, 185, 129, 0.5); transform: translateY(-2px); transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a1a15; }
+        ::-webkit-scrollbar-thumb { background: #132a22; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1a3d32; }
     </style>
 </head>
 <body class="min-h-screen p-4 md:p-8">
@@ -21,7 +25,7 @@
                 <div class="flex items-center gap-2 mb-2 text-emerald-400 font-bold uppercase tracking-[0.3em] text-[10px]">
                     🌿 Parque Yvaga Guazu
                 </div>
-                <h1 class="text-4xl md:text-5xl font-black text-white leading-none">Reporte de Rendimiento</h1>
+                <h1 class="text-4xl md:text-5xl font-black text-white leading-none tracking-tighter">Reporte de Rendimiento</h1>
                 <p class="text-emerald-500/60 mt-3 text-sm font-medium">
                     Campaña: <span class="text-emerald-200">Mensajes Ivaga Guazu</span> • 09/03/2026 - 15/03/2026
                 </p>
@@ -30,7 +34,7 @@
                 <div class="text-right">
                     <p class="text-xs text-emerald-500 font-bold uppercase tracking-wider">Elaborado por</p>
                     <p class="text-sm font-black text-white">Lic. Victor Sellis</p>
-                    <p class="text-[10px] text-emerald-400 font-medium uppercase">ABC Training</p>
+                    <p class="text-[10px] text-emerald-400 font-medium uppercase tracking-widest">ABC Training</p>
                 </div>
                 <div class="h-12 w-12 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">
                     VS
@@ -38,121 +42,214 @@
             </div>
         </header>
 
-        <!-- KPIs -->
+        <!-- KPIs Principales -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
             <div class="glass p-6 rounded-2xl stat-card">
                 <p class="text-emerald-500/70 text-xs font-bold uppercase mb-1">Conversaciones</p>
                 <p class="text-3xl font-black text-white">53</p>
-                <p class="text-[11px] text-emerald-400/60 mt-2 italic">Resultados totales</p>
+                <p class="text-[11px] text-emerald-400/60 mt-2 italic font-medium tracking-tight">Resultados totales</p>
             </div>
             <div class="glass p-6 rounded-2xl stat-card">
                 <p class="text-emerald-500/70 text-xs font-bold uppercase mb-1">Costo Mensaje</p>
                 <p class="text-3xl font-black text-white">0.82 BOB</p>
-                <p class="text-[11px] text-emerald-400/60 mt-2 italic">Inversión eficiente</p>
+                <p class="text-[11px] text-emerald-400/60 mt-2 italic font-medium tracking-tight">Inversión eficiente</p>
             </div>
             <div class="glass p-6 rounded-2xl stat-card">
                 <p class="text-emerald-500/70 text-xs font-bold uppercase mb-1">Nuevos Contactos</p>
                 <p class="text-3xl font-black text-white">39</p>
-                <p class="text-[11px] text-emerald-400/60 mt-2 italic">72% de efectividad</p>
+                <p class="text-[11px] text-emerald-400/60 mt-2 italic font-medium tracking-tight">72% de efectividad</p>
             </div>
             <div class="glass p-6 rounded-2xl stat-card">
                 <p class="text-emerald-500/70 text-xs font-bold uppercase mb-1">Inversión</p>
                 <p class="text-3xl font-black text-white">43.24 BOB</p>
-                <p class="text-[11px] text-emerald-400/60 mt-2 italic">Presupuesto semanal</p>
+                <p class="text-[11px] text-emerald-400/60 mt-2 italic font-medium tracking-tight">Presupuesto semanal</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Tabla -->
+            <!-- Columna Izquierda: Tabla y Ganador -->
             <div class="lg:col-span-2 space-y-8">
-                <div class="glass rounded-3xl overflow-hidden">
+                <div class="glass rounded-3xl overflow-hidden shadow-2xl">
                     <div class="p-6 border-b border-emerald-900/30 flex items-center justify-between bg-emerald-950/20">
-                        <h2 class="text-xl font-black text-white">Análisis de Anuncios</h2>
-                        <span class="text-[10px] text-emerald-500 font-bold uppercase bg-emerald-900/30 px-3 py-1 rounded-full">Top Mensajes</span>
+                        <h2 class="text-xl font-black text-white flex items-center gap-2">
+                            <span>📊</span> Desglose Completo (12 Anuncios)
+                        </h2>
+                        <span class="text-[10px] text-emerald-500 font-bold uppercase bg-emerald-900/30 px-3 py-1 rounded-full">Auditoría Total</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-emerald-950/40 text-emerald-400 text-[10px] uppercase tracking-widest">
-                                    <th class="px-8 py-4">Contenido</th>
+                                <tr class="bg-emerald-950/40 text-emerald-400 text-[10px] uppercase tracking-widest font-bold">
+                                    <th class="px-8 py-4">Anuncio</th>
                                     <th class="px-6 py-4 text-center">Mensajes</th>
                                     <th class="px-6 py-4 text-center">Costo</th>
                                     <th class="px-8 py-4">Categoría</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-emerald-900/20 text-sm">
-                                <tr>
-                                    <td class="px-8 py-4 font-bold">Testimonio de Running</td>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Testimonio de Running</td>
                                     <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">18</td>
-                                    <td class="px-6 py-4 text-center">0.92 BOB</td>
-                                    <td class="px-8 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-[10px] font-bold">TESTIMONIO</span></td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.92 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-[10px] font-bold border border-emerald-500/30">TESTIMONIO</span></td>
                                 </tr>
-                                <tr>
-                                    <td class="px-8 py-4 font-bold">Testimonio Niña</td>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Testimonio Niña</td>
                                     <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">17</td>
-                                    <td class="px-6 py-4 text-center">0.80 BOB</td>
-                                    <td class="px-8 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-[10px] font-bold">TESTIMONIO</span></td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.80 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded text-[10px] font-bold border border-emerald-500/30">TESTIMONIO</span></td>
                                 </tr>
-                                <tr>
-                                    <td class="px-8 py-4 font-bold">Oreja de mono</td>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Oreja de mono</td>
                                     <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">5</td>
-                                    <td class="px-6 py-4 text-center">0.52 BOB</td>
-                                    <td class="px-8 py-4"><span class="bg-slate-800 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">CURIOSIDAD</span></td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.52 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">CURIOSIDAD</span></td>
                                 </tr>
-                                <tr>
-                                    <td class="px-8 py-4 font-bold">Abejas señorita</td>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Abejas señorita</td>
                                     <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">3</td>
-                                    <td class="px-6 py-4 text-center">0.76 BOB</td>
-                                    <td class="px-8 py-4"><span class="bg-slate-800 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">CURIOSIDAD</span></td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.76 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">CURIOSIDAD</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Video promocional</td>
+                                    <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">3</td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.47 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">PROMO</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Tours + almuerzo</td>
+                                    <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">2</td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.46 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">VENTA</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Tucanes volando</td>
+                                    <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">2</td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">1.52 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">NATURALEZA</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Animales comiendo</td>
+                                    <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">2</td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.04 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">NATURALEZA</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Tucan comiendo</td>
+                                    <td class="px-6 py-4 text-center font-black text-emerald-400 text-lg">1</td>
+                                    <td class="px-6 py-4 text-center text-emerald-500/80">0.17 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-slate-800/50 text-slate-400 px-2 py-1 rounded text-[10px] font-bold">NATURALEZA</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors opacity-60">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Flores maracas</td>
+                                    <td class="px-6 py-4 text-center font-black text-red-400 text-lg">0</td>
+                                    <td class="px-6 py-4 text-center text-emerald-800/50">0.00 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-red-950/30 text-red-400 px-2 py-1 rounded text-[10px] font-bold border border-red-900/30">FOTO / SIN RESULTADO</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors opacity-60">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Fotografía tour</td>
+                                    <td class="px-6 py-4 text-center font-black text-red-400 text-lg">0</td>
+                                    <td class="px-6 py-4 text-center text-emerald-800/50">0.00 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-red-950/30 text-red-400 px-2 py-1 rounded text-[10px] font-bold border border-red-900/30">FOTO / SIN RESULTADO</span></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-900/10 transition-colors opacity-60">
+                                    <td class="px-8 py-4 font-bold text-emerald-50">Capibara</td>
+                                    <td class="px-6 py-4 text-center font-black text-red-400 text-lg">0</td>
+                                    <td class="px-6 py-4 text-center text-emerald-800/50">0.00 BOB</td>
+                                    <td class="px-8 py-4"><span class="bg-red-950/30 text-red-400 px-2 py-1 rounded text-[10px] font-bold border border-red-900/30">VIDEO / SIN RESULTADO</span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Ganador -->
-                <div class="bg-gradient-to-br from-[#1a3d32] to-[#0a1a15] p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden">
-                    <h3 class="font-black text-white text-xl mb-4 flex items-center gap-2">
-                        ⭐ Pilar Ganador: Testimonios
+                <!-- Bloque Ganador -->
+                <div class="bg-gradient-to-br from-[#1a3d32] to-[#0a1a15] p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-xl group">
+                    <div class="absolute -bottom-6 -right-6 text-emerald-500/5 rotate-12 group-hover:scale-110 transition-transform duration-700">
+                        <span class="text-[120px]">🏆</span>
+                    </div>
+                    <h3 class="font-black text-white text-2xl mb-4 flex items-center gap-3">
+                        <span class="text-amber-400">⭐</span> Pilar Ganador: Testimonios
                     </h3>
-                    <p class="text-emerald-100 text-sm leading-relaxed mb-6">
-                        Los anuncios basados en <strong>testimonios reales</strong> generaron el 66% de las conversaciones. Es la estrategia con mayor confianza y efectividad.
+                    <p class="text-emerald-100 text-sm leading-relaxed mb-8 max-w-2xl">
+                        Los anuncios basados en <strong>testimonios reales</strong> generaron el <strong>66% de las conversaciones</strong>. Esta categoría superó por amplio margen a las piezas promocionales, las fotografías estáticas y los paisajes.
                     </p>
-                    <div class="flex gap-4">
-                        <div class="bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 text-center flex-1">
-                            <p class="text-[10px] text-emerald-500 font-bold uppercase">Mensajes</p>
-                            <p class="text-2xl font-black text-white">35</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-800/50 text-center">
+                            <p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest mb-1">Conversaciones</p>
+                            <p class="text-3xl font-black text-white">35</p>
                         </div>
-                        <div class="bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 text-center flex-1">
-                            <p class="text-[10px] text-emerald-500 font-bold uppercase">Nuevos</p>
-                            <p class="text-2xl font-black text-white">23</p>
+                        <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-800/50 text-center">
+                            <p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest mb-1">Impacto</p>
+                            <p class="text-3xl font-black text-white">Líder</p>
+                        </div>
+                        <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-800/50 text-center hidden md:block">
+                            <p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest mb-1">Retorno (ROI)</p>
+                            <p class="text-3xl font-black text-white">Óptimo</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Estrategia -->
+            <!-- Columna Derecha: Estrategia -->
             <div class="space-y-8">
-                <div class="bg-gradient-to-b from-emerald-700 to-emerald-900 p-8 rounded-[2rem] shadow-2xl text-white">
-                    <h2 class="text-xl font-black mb-6">💡 Estrategia Ganadora</h2>
-                    <ul class="space-y-6 text-sm">
-                        <li class="flex gap-3">
-                            <span class="text-emerald-300">✔</span>
-                            <p><strong>Masificar Testimonios:</strong> Es el contenido con mejor retorno. Captar nuevas experiencias semanalmente.</p>
+                <div class="bg-gradient-to-b from-emerald-700 to-emerald-900 p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+                    <h2 class="text-xl font-black mb-6 flex items-center gap-3">
+                        <span>💡</span> Auditoría de Contenidos
+                    </h2>
+                    <ul class="space-y-8 text-sm">
+                        <li class="flex gap-4">
+                            <span class="bg-red-500/30 p-2 rounded-lg h-fit text-lg">🛑</span>
+                            <div>
+                                <p class="font-bold text-white mb-1 uppercase tracking-tighter italic">Cesar Fotos Estáticas</p>
+                                <p class="text-emerald-100 leading-tight">Las fotos de <strong>Flores maracas</strong> y <strong>Fotografía tours</strong> no generaron interés. Se recomienda dejar de producir este formato para esta audiencia.</p>
+                            </div>
                         </li>
-                        <li class="flex gap-3">
-                            <span class="text-emerald-300">✔</span>
-                            <p><strong>Nota Técnica:</strong> El formato <strong>natural (estilo selfie)</strong> mejora la credibilidad en testimonios.</p>
+                        <li class="flex gap-4">
+                            <span class="bg-amber-500/30 p-2 rounded-lg h-fit text-lg">⚠️</span>
+                            <div>
+                                <p class="font-bold text-white mb-1 uppercase tracking-tighter italic">Revisión de Videos</p>
+                                <p class="text-emerald-100 leading-tight">El video de <strong>Capibara</strong> fue el único formato audiovisual sin resultados. Evaluar si el gancho inicial o el audio requieren ajustes.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="bg-emerald-500/30 p-2 rounded-lg h-fit text-lg">📱</span>
+                            <div>
+                                <p class="font-bold text-white mb-1 uppercase tracking-tighter">Contenido "Selfie"</p>
+                                <p class="text-emerald-100 leading-tight">Los testimonios naturales superan a cualquier otro formato en conversión.</p>
+                            </div>
                         </li>
                     </ul>
                 </div>
 
-                <div class="glass p-8 rounded-[2rem]">
-                    <h2 class="text-xl font-black text-white mb-6">📸 Próximos Videos</h2>
-                    <ul class="space-y-4 text-sm font-medium">
-                        <li class="border-l-2 border-emerald-900/50 pl-4">Testimonio Familiar</li>
-                        <li class="border-l-2 border-emerald-900/50 pl-4">Testimonio Deportivo</li>
-                        <li class="border-l-2 border-emerald-900/50 pl-4">Review Gastronómico</li>
+                <div class="glass p-8 rounded-[2rem] border-emerald-500/10">
+                    <h2 class="text-xl font-black text-white mb-6 flex items-center gap-3">
+                        <span>🎥</span> Próximas Producciones
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 group">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform"></div>
+                            <div>
+                                <p class="text-sm font-bold text-white uppercase tracking-tighter">Nuevos Testimonios</p>
+                                <p class="text-[11px] text-emerald-500 font-medium">Prioridad 1 para escalado</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3 group border-t border-emerald-900/20 pt-4">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform"></div>
+                            <div>
+                                <p class="text-sm font-bold text-white uppercase tracking-tighter">Curiosidades</p>
+                                <p class="text-[11px] text-emerald-500 font-medium">Contenido educativo de alto alcance</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3 group border-t border-emerald-900/20 pt-4">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform"></div>
+                            <div>
+                                <p class="text-sm font-bold text-white uppercase tracking-tighter">POV Gastronómico</p>
+                                <p class="text-[11px] text-emerald-500 font-medium">Primer plano de los platos</p>
+                            </div>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -160,8 +257,12 @@
 
         <!-- Firma -->
         <footer class="mt-16 pb-12 text-center border-t border-emerald-900/20 pt-10">
-            <p class="text-white font-black text-xl tracking-tighter">Lic. Victor Sellis</p>
-            <p class="text-emerald-400 font-black text-[10px] uppercase tracking-[0.4em] mt-2">ABC TRAINING CONSULTORA</p>
+            <div class="flex flex-col items-center">
+                <div class="h-px w-20 bg-emerald-800 mb-6"></div>
+                <p class="text-white font-black text-2xl tracking-tighter leading-none mb-1">Lic. Victor Sellis</p>
+                <p class="text-emerald-400 font-black text-[10px] uppercase tracking-[0.5em] mt-2">ABC TRAINING CONSULTORA</p>
+                <p class="text-emerald-900 font-bold text-[9px] mt-8 italic">© 2026 Parque Yvaga Guazu • Auditoría Semanal de Pauta</p>
+            </div>
         </footer>
     </div>
 
